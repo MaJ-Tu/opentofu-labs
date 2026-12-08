@@ -1,0 +1,25 @@
+# Lokálne adresáre OpenTofu
+**/.terraform/*
+
+# Súbory so stavom
+*.tfstate
+*.tfstate.*
+
+# Súbory s premennými a citlivými údajmi
+*.tfvars
+*.tfvars.json
+
+# Lokálne prepisy a konfigurácie
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.tofurc
+tofu.rc
+.terraformrc
+terraform.rc
+
+# Kľúče a prihlasovacie údaje (pre istotu pre AWS/Azure)
+*.pem
+*.key
+credentials
