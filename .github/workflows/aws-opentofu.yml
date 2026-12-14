@@ -1,0 +1,47 @@
+
+name: AWS OpenTofu CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'aws/**'
+      - '.github/workflows/aws-opentofu.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'aws/**'
+      - '.github/workflows/aws-opentofu.yml'
+
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate AWS OpenTofu
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: aws
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install OpenTofu
+        uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.11
+
+      - name: OpenTofu Format Check
+        run: tofu fmt -check -recursive
+
+      - name: OpenTofu Init
+        run: tofu init -backend=false
+
+      - name: OpenTofu Validate
+        run: tofu validate
+
