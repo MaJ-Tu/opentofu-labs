@@ -54,4 +54,6 @@ jobs:
 
       - name: OpenTofu Validate
         run: tofu validate
+      - name: OpenTofu Plan
+        run: tofu plan -no-color
 
