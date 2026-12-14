@@ -1,1 +1,39 @@
-
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My DevOps Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2563eb; }
+        .status {
+            color: #16a34a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My DevOps Application</h1>
+        <p>Welcome to my first AWS deployment!</p>
+        <p>Application status: <span class="status">ONLINE</span></p>
+        <hr>
+        <p>Deployed using:</p>
+        <p>GitHub Actions + OpenTofu + AWS EC2</p>
+    </div>
+</body>
+</html>
